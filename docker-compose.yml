@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+
+  authentication:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test-nestjs-authentication
+    restart: unless-stopped
+    ports:
+      - '3001:3001'
+    environment:
+      NODE_ENV: production
+      MONGO_URI: ${MONGO_URI}
+      TCP_AUTH_HOST: 0.0.0.0
+      TCP_AUTH_PORT: 3001
+      JWT_SECRET: your-secret-key-change-in-production
+      JWT_EXPIRES_IN: 1d
+    networks:
+      - test-nestjs-network
+    command: node dist/apps/authentication/apps/authentication/src/main.js
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test-nestjs-gateway
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${PORT}
+      MONGO_URI: ${MONGO_URI}
+      TCP_AUTH_HOST: ${TCP_AUTH_HOST}
+      TCP_AUTH_PORT: ${TCP_AUTH_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+    depends_on:
+      - authentication
+    networks:
+      - test-nestjs-network
+    command: node dist/apps/gateway/apps/gateway/src/main.js
+
+volumes:
+  mongo-data:
+
+networks:
+  test-nestjs-network:
+    driver: bridge
+

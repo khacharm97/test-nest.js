@@ -1,0 +1,8 @@
+{
+  "name": "@test-nestjs/core",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@nestjs/mongoose": "^11.0.3"
+  }
+}
