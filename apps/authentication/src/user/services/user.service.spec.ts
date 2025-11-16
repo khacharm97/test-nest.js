@@ -5,6 +5,7 @@ import { UserRepository } from '../repositories/user.repository';
 import { RegisterUserDto } from '@common/dto';
 import * as bcrypt from 'bcrypt';
 import { RpcException } from '@nestjs/microservices';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
 
 jest.mock('bcrypt');
 
@@ -19,6 +20,13 @@ describe('UserService', () => {
     findById: jest.fn(),
   };
 
+  const mockCacheManager = {
+    get: jest.fn(),
+    set: jest.fn(),
+    del: jest.fn(),
+    reset: jest.fn(),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -26,6 +34,10 @@ describe('UserService', () => {
         {
           provide: UserRepository,
           useValue: mockUserRepository,
+        },
+        {
+          provide: CACHE_MANAGER,
+          useValue: mockCacheManager,
         },
       ],
     }).compile();
@@ -36,6 +48,7 @@ describe('UserService', () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+    mockCacheManager.get.mockResolvedValue(null);
   });
 
   describe('register', () => {
@@ -60,6 +73,7 @@ describe('UserService', () => {
 
       mockUserRepository.findByEmail.mockResolvedValue(null);
       mockUserRepository.create.mockResolvedValue(savedUser);
+      mockCacheManager.del.mockResolvedValue(undefined);
 
       const result = await service.register(registerDto);
 
@@ -70,6 +84,7 @@ describe('UserService', () => {
         password: hashedPassword,
         fullName: registerDto.fullName,
       });
+      expect(mockCacheManager.del).toHaveBeenCalledWith('users:all');
       expect(result.email).toBe(registerDto.email);
       expect(result.fullName).toBe(registerDto.fullName);
     });
