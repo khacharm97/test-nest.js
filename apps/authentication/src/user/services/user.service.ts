@@ -56,11 +56,6 @@ export class UserService {
     return this.mapToRto(user);
   }
 
-  async findById(id: string): Promise<UserRto | null> {
-    const user = await this.userRepository.findById(id);
-    return user ? this.mapToRto(user) : null;
-  }
-
   private mapToRto(user: any): UserRto {
     return {
       id: user._id.toString(),

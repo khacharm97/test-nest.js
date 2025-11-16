@@ -13,7 +13,6 @@
     "build": "nest build gateway && nest build authentication",
     "format": "prettier --write \"**/*.{ts,json,md}\"",
     "start": "nest start gateway",
-    "start:dev": "nest start --watch gateway && nest start --watch authentication",
     "start:dev:gateway": "nest start --watch gateway",
     "start:dev:auth": "nest start --watch authentication",
     "start:debug": "nest start --debug --watch",
