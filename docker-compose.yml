@@ -11,12 +11,12 @@ services:
     ports:
       - '3001:3001'
     environment:
-      NODE_ENV: production
+      NODE_ENV: ${NODE_ENV}
       MONGO_URI: ${MONGO_URI}
       TCP_AUTH_HOST: 0.0.0.0
-      TCP_AUTH_PORT: 3001
-      JWT_SECRET: your-secret-key-change-in-production
-      JWT_EXPIRES_IN: 1d
+      TCP_AUTH_PORT: ${TCP_AUTH_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
     networks:
       - test-nestjs-network
     command: node dist/apps/authentication/apps/authentication/src/main.js
@@ -33,7 +33,7 @@ services:
       NODE_ENV: ${NODE_ENV}
       PORT: ${PORT}
       MONGO_URI: ${MONGO_URI}
-      TCP_AUTH_HOST: ${TCP_AUTH_HOST}
+      TCP_AUTH_HOST: authentication
       TCP_AUTH_PORT: ${TCP_AUTH_PORT}
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}

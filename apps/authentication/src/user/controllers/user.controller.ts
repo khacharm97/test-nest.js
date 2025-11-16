@@ -40,7 +40,7 @@ export class UserController {
     };
   }
 
-  @MessagePattern('health.check')
+  @MessagePattern(MESSAGE_PATTERNS.AUTH.HEALTH_CHECK)
   async healthCheck(): Promise<{ status: string }> {
     return { status: 'ok' };
   }

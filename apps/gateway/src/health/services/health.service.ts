@@ -3,6 +3,7 @@ import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom, timeout, catchError, of } from 'rxjs';
 import { Connection } from 'mongoose';
 import { InjectConnection } from '@nestjs/mongoose';
+import { MESSAGE_PATTERNS } from '@common/constants';
 
 @Injectable()
 export class HealthService {
@@ -14,7 +15,7 @@ export class HealthService {
   async checkAuthService(): Promise<boolean> {
     try {
       const result = await firstValueFrom(
-        this.authClient.send('health.check', {}).pipe(
+        this.authClient.send(MESSAGE_PATTERNS.AUTH.HEALTH_CHECK, {}).pipe(
           timeout(3000),
           catchError(() => of(null)),
         ),

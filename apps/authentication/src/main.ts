@@ -8,7 +8,7 @@ async function bootstrap() {
   const microservice = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
     transport: Transport.TCP,
     options: {
-      host: process.env.TCP_AUTH_HOST || 'localhost',
+      host: process.env.TCP_AUTH_HOST || '0.0.0.0',
       port: parseInt(process.env.TCP_AUTH_PORT || '3001', 10),
     },
   });

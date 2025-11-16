@@ -1,13 +1,18 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { UserRepository } from '../repositories/user.repository';
 import { RegisterUserDto } from '@common/dto';
 import { UserRto } from '@common/rto';
 import { RpcException } from '@nestjs/microservices';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import type { Cache } from 'cache-manager';
 
 @Injectable()
 export class UserService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(
+    private readonly userRepository: UserRepository,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
+  ) {}
 
   async register(registerDto: RegisterUserDto): Promise<UserRto> {
     const existingUser = await this.userRepository.findByEmail(registerDto.email);
@@ -21,13 +26,20 @@ export class UserService {
       password: hashedPassword,
       fullName: registerDto.fullName,
     });
-
+    await this.cacheManager.del('users:all');
     return this.mapToRto(user);
   }
 
   async findAll(): Promise<UserRto[]> {
+    const cacheKey = 'users:all';
+    const cached = await this.cacheManager.get<UserRto[]>(cacheKey);
+    if (cached) {
+      return cached;
+    }
     const users = await this.userRepository.findAll();
-    return users.map((user) => this.mapToRto(user));
+    const result = users.map((user) => this.mapToRto(user));
+    await this.cacheManager.set(cacheKey, result, 10);
+    return result;
   }
 
   async validateUser(email: string, password: string): Promise<UserRto> {

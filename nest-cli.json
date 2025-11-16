@@ -21,7 +21,7 @@
     },
     "authentication": {
       "type": "application",
-      "root": "apps/authentication",
+      "root": "dist",
       "entryFile": "main",
       "sourceRoot": "apps/authentication/src",
       "compilerOptions": {
