@@ -32,4 +32,3 @@ export class UserRto {
   })
   updatedAt: Date;
 }
-

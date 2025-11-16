@@ -12,9 +12,7 @@ import * as Joi from 'joi';
       envFilePath: '.env',
       validationSchema: Joi.object({
         PORT: Joi.number().default(3000),
-        NODE_ENV: Joi.string()
-          .valid('development', 'production', 'test')
-          .default('development'),
+        NODE_ENV: Joi.string().valid('development', 'production', 'test').default('development'),
         MONGO_URI: Joi.string().default('mongodb://localhost:27017/test-nestjs'),
         TCP_AUTH_HOST: Joi.string().default('localhost'),
         TCP_AUTH_PORT: Joi.number().default(3001),
@@ -35,4 +33,3 @@ export class ConfigModule {
     this.configValidationService.validate();
   }
 }
-

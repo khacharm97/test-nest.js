@@ -64,4 +64,3 @@ export class ConfigService {
     return this.config.jwt.expiresIn;
   }
 }
-

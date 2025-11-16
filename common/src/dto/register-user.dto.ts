@@ -26,4 +26,3 @@ export class RegisterUserDto {
   @IsString()
   fullName?: string;
 }
-

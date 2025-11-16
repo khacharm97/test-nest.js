@@ -28,4 +28,3 @@ import { DatabaseModule } from '@core/database';
   providers: [HealthService],
 })
 export class HealthModule {}
-

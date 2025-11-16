@@ -15,4 +15,3 @@ export interface IConfig {
     expiresIn: string;
   };
 }
-

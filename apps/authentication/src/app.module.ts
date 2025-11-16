@@ -8,4 +8,3 @@ import { UserModule } from './user/user.module';
   imports: [ConfigModule, DatabaseModule, LoggingModule, UserModule],
 })
 export class AppModule {}
-

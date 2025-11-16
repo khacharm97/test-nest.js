@@ -24,4 +24,3 @@ export class UserRepository {
     return this.userModel.findById(id).exec();
   }
 }
-

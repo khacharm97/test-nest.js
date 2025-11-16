@@ -16,4 +16,3 @@ import { ConfigService } from '@config/config.service';
   exports: [MongooseModule],
 })
 export class DatabaseModule {}
-

@@ -30,4 +30,3 @@ import { CacheModule } from '@nestjs/cache-manager';
   exports: [UserService],
 })
 export class UserModule {}
-

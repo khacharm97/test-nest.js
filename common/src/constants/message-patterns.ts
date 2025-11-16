@@ -6,4 +6,3 @@ export const MESSAGE_PATTERNS = {
     HEALTH_CHECK: 'health.check',
   },
 } as const;
-

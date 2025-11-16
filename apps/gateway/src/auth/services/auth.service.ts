@@ -1,4 +1,11 @@
-import { Injectable, Inject, ConflictException, UnauthorizedException, InternalServerErrorException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  Inject,
+  ConflictException,
+  UnauthorizedException,
+  InternalServerErrorException,
+  BadRequestException,
+} from '@nestjs/common';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { firstValueFrom, catchError, throwError } from 'rxjs';
 import { RegisterUserDto, LoginUserDto } from '@common/dto';
@@ -40,32 +47,34 @@ export class AuthService {
         return throwError(() => new BadRequestException(error.message));
       }
     }
-    
-    return throwError(() => new InternalServerErrorException(error?.message || error?.error || 'Internal server error'));
+
+    return throwError(
+      () =>
+        new InternalServerErrorException(error?.message || error?.error || 'Internal server error'),
+    );
   }
 
   async register(registerDto: RegisterUserDto): Promise<UserRto> {
     return firstValueFrom(
-      this.authClient.send<UserRto>(MESSAGE_PATTERNS.AUTH.REGISTER_USER, registerDto).pipe(
-        catchError((error) => this.handleRpcError(error)),
-      ),
+      this.authClient
+        .send<UserRto>(MESSAGE_PATTERNS.AUTH.REGISTER_USER, registerDto)
+        .pipe(catchError((error) => this.handleRpcError(error))),
     );
   }
 
   async getUsers(): Promise<UserRto[]> {
     return firstValueFrom(
-      this.authClient.send<UserRto[]>(MESSAGE_PATTERNS.AUTH.GET_USERS, {}).pipe(
-        catchError((error) => this.handleRpcError(error)),
-      ),
+      this.authClient
+        .send<UserRto[]>(MESSAGE_PATTERNS.AUTH.GET_USERS, {})
+        .pipe(catchError((error) => this.handleRpcError(error))),
     );
   }
 
   async login(loginDto: LoginUserDto): Promise<LoginResponseRto> {
     return firstValueFrom(
-      this.authClient.send<LoginResponseRto>(MESSAGE_PATTERNS.AUTH.LOGIN, loginDto).pipe(
-        catchError((error) => this.handleRpcError(error)),
-      ),
+      this.authClient
+        .send<LoginResponseRto>(MESSAGE_PATTERNS.AUTH.LOGIN, loginDto)
+        .pipe(catchError((error) => this.handleRpcError(error))),
     );
   }
 }
-
